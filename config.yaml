@@ -1,0 +1,50 @@
+# Configuration chou_ez
+# Toutes les constantes de l'expérience. Ne pas mettre de valeurs
+# expérimentales en dur dans le code : tout passe par ce fichier.
+
+# Fréquences audio (Hz), calculées séparément selon le protocole protéodie.
+freq_h3o2_hz: null
+freq_h2o_hz: null
+
+# Timing des sessions
+session_minutes: 20
+sessions_per_day: 3
+measure_interval_seconds: 30  # fréquence des mesures d'impédance pendant une session
+audio_cycle_seconds: 60       # durée de chaque bloc H3O2/H2O avant de basculer (jamais simultané)
+
+# Multiplexeur CD4052 : canal analogique associé à chaque pot
+mux_channels:
+  pot_A: 0
+  pot_B: 1
+  pot_C: 2
+
+# Multiplexeur CD4052 : broches GPIO (BCM) du Raspberry Pi
+mux_pins:
+  a0: 17
+  a1: 27
+  inh: 22
+
+# AD5933 : configuration de la mesure d'impédance
+ad5933:
+  i2c_addr: 0x0D
+  start_freq: null        # Hz -- fréquence de MESURE d'impédance (distincte des fréquences audio h3o2/h2o)
+  freq_increment: null    # Hz (0 pour une mesure à fréquence fixe, pas un balayage)
+  num_increments: null
+  # Calibration : remplir après avoir lancé une fois `python3 src/ad5933.py`
+  # avec une résistance de référence connue à la place d'un pot (les valeurs
+  # sont affichées par le script). Impossible de calibrer pendant une vraie
+  # session puisque les pots, pas une résistance de référence, sont branchés.
+  gain_factor: null
+  phase_offset_rad: null
+
+# Pots expérimentaux : condition assignée et diffusion audio
+pots:
+  - id: pot_A
+    condition: h3o2      # h3o2 | h2o | silence
+    audio_on: true
+  - id: pot_B
+    condition: h2o
+    audio_on: true
+  - id: pot_C
+    condition: silence
+    audio_on: false

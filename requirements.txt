@@ -1,0 +1,9 @@
+pyyaml
+smbus2
+RPi.GPIO
+gpiozero
+numpy
+pandas
+matplotlib
+scipy
+sounddevice
